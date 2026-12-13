@@ -96,9 +96,13 @@ __int64 __fastcall valid_note(char *a1)
 }
 ```
 Vòng lặp `for` lặp từng ký tự của `src` từ đầu cho đến khi gặp byte `Null`, sau đó check. Nếu ký tự đó đúng với điều kiện trong bài thì sẽ kết thúc chương trình. Mình chọn ký tự `a (0x61)` để ghi vào vì nó không thỏa điều kiện 2, nên chương trình sẽ không `return 0`.
-![image](/images/post/2026/12/last-train-1797151520896-bw0wm.png)
+
+<img width="1142" height="142" alt="image" src="https://github.com/user-attachments/assets/286de8e6-430c-474c-a6e4-ba94248eff46" />
+
 Vòng lặp `while` check xem những byte tiếp theo có phải byte `Null` không, nếu đúng thì `return 1`.
-![image](/images/post/2026/12/last-train-1797152095460-rn8sg.png)
+
+<img width="390" height="90" alt="image" src="https://github.com/user-attachments/assets/fa46aa01-7985-4f15-9b02-d2345e6330b8" />
+
 `strcat` nối byte `Null` của `s` là `s[240]` bằng `src`.
 
 `strcpy(&s[strlen(s)], "%hhn");` `printf(s, &v4);` Mình thấy 2 cái này thì nghĩ ngay đến `format string`. Vì có 240 byte đầu của `s` bằng `0x23`, nên ta không thể in `0x37 bytes` được, vì vậy ta sẽ in `0x137 bytes` để `%hhn` thì thành `0x37`.
