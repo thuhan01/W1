@@ -120,6 +120,7 @@ Mình tính từng số nhé:
 
 <img width="1353" height="107" alt="image" src="https://github.com/user-attachments/assets/946b1ff4-0e42-4404-bbaf-7206b96b327b" />
 Chương trình check `arr[i] = (input[i]^0x2f) - 17` => `input[i] = (arr[i] + 17) ^ 0x2f`
+
 ```Python
 arr = b"\x45\x2f\x49\xfe\x33\x30\x2f\x47\xfe\x36\x2f\x47\xfe\x4a\x2f\xfe\x4c\x39\x48\xfe\x30\x2f\x47\xfd"
 input = ""
