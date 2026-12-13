@@ -1,23 +1,8 @@
----
-title: Last Train
-description: ''
-date: '2026-12-13T08:23:49.139Z'
-categories:
-  - Writeup
-writeup_group: CTF
-writeup_subgroup: WANNAGAME FRESHMAN 2026
-tags:
-  - Medium
-  - Pwn
-cover: 'https://i.pinimg.com/736x/79/f8/12/79f81294cd18d71066a7132da0f7eece.jpg'
-math: false
-draft: false
-author: Hân
----
 # Last Train
 
 ## Challenge description
-
+> The station is closing. Leave one final note before the last train departs.
+**Author:** Zac
 ## Solution
 ```C++
 int __fastcall main(int argc, const char **argv, const char **envp)
