@@ -1,19 +1,3 @@
----
-title: ' gdb is free bro !!'
-description: ''
-date: '2026-12-13T17:19:17.919Z'
-categories:
-  - Writeup
-writeup_group: CTF
-writeup_subgroup: WannaGame Freshman 2026
-tags:
-  - Rev
-  - Easy
-cover: 'https://i.pinimg.com/736x/79/f8/12/79f81294cd18d71066a7132da0f7eece.jpg'
-math: false
-draft: false
-author: Hân
----
 #  gdb is free bro !!
 
 ## Challenge description
@@ -61,9 +45,13 @@ __int64 __fastcall compare(__int64 a1, const char *a2)
 }
 ```
 Vì hàm `decrypt_at_offset` quá dài để reverse nên ta dùng `gdb` để xem nó check từng byte một. 
-![image](/images/post/2026/12/gdb-is-free-bro-1797182572157-r4iq5.png)
+
+<img width="947" height="527" alt="image" src="https://github.com/user-attachments/assets/bd58d042-207f-4fb3-aa41-358cbac99983" />
+
 Ta thấy tại `compare+93`, hàm sẽ so sánh byte đã được decrypt với input mình nhập vào, nếu đúng sẽ nhảy vào `compare+106`. Vậy ta đặt breakpoint tại `compare+93`, sau đó nhập vào 51 ký tự để xem được byte decrypt.
-![image](/images/post/2026/12/gdb-is-free-bro-1797182742559-owi15.png)
+
+<img width="1912" height="776" alt="image" src="https://github.com/user-attachments/assets/4a71881a-a3d9-4844-a20b-118e738e79e1" />
+
 Ta thấy thanh `eax` chứa byte mình cần. Sau đó ta `set $rip = *compare+106` để chương trình skip đoạn so sánh. Ta lặp lại thao tác này 51 lần.
 ```Python
 decrypt = "57 31 7b 67 64 62 5f 31 73 5f 66 72 33 33 5f 62 72 30 5f 6e 33 76 33 72 5f 72 33 6c 79 5f 30 6e 5f 70 73 33 75 64 30 63 30 64 33 5f 61 68 72 69 61 6c 7d"
