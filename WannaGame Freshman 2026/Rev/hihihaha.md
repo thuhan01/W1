@@ -45,9 +45,13 @@ int __cdecl main(int argc, const char **argv, const char **envp)
 Chương trình chia flag ra làm 3 phần.
 
 **Phần 1:**
+
 <img width="908" height="383" alt="image" src="https://github.com/user-attachments/assets/73d47190-d10d-4491-b7df-734f6493851f" />
+
 Nó check xem chuỗi mình nhập vào có phải `Hello WanaW1n` không, nếu đúng thì nó sẽ in ra 1/3 flag đầu.
+
 <img width="642" height="260" alt="image" src="https://github.com/user-attachments/assets/c9fe3efd-4076-43b2-8940-755b772c5e00" />
+
 **Phần 2:**
 ```C++
 int numberGroup()
@@ -91,9 +95,13 @@ int numberGroup()
 }
 ```
 Chương trình bảo mình nhập vào 6 số, cách nhau bởi dấu cách.
+
 <img width="1025" height="65" alt="image" src="https://github.com/user-attachments/assets/c06eaf65-7488-4e11-a588-254bc7caeea3" />
+
 Dòng này yêu cầu mình nhập vào  `v6[0] = 7`, `v6[1] = 3*7+4 = 25`. Vậy là mình đã có được 2 số ròi.
+
 <img width="733" height="407" alt="image" src="https://github.com/user-attachments/assets/12abe280-7f44-4fe5-8254-f36763a9017f" />
+
 Đoạn code này lặp từ thứ tự 2 đến 5, nếu i không chia hết cho 2 thì thực hiện điều 
 kiện trên, chia hết cho 2 thì thực hiện điều kiện dưới.
 
@@ -105,11 +113,14 @@ Mình tính từng số nhé:
 - `v6[5]` v2 = 186^264 = 434, v1 = 868 => `v6[5] = 1302`
 
 <img width="643" height="252" alt="image" src="https://github.com/user-attachments/assets/7a8aca9c-bafa-4337-90b2-e44888c7bb9e" />
+
 **Phần 3:**
+
 <img width="823" height="392" alt="image" src="https://github.com/user-attachments/assets/9d682f5d-8dd3-4941-b274-918a2b6d82ba" />
+
 <img width="1353" height="107" alt="image" src="https://github.com/user-attachments/assets/946b1ff4-0e42-4404-bbaf-7206b96b327b" />
 Chương trình check `arr[i] = (input[i]^0x2f) - 17` => `input[i] = (arr[i] + 17) ^ 0x2f`
-```python
+```Python
 arr = b"\x45\x2f\x49\xfe\x33\x30\x2f\x47\xfe\x36\x2f\x47\xfe\x4a\x2f\xfe\x4c\x39\x48\xfe\x30\x2f\x47\xfd"
 input = ""
 for i in range(24):
@@ -117,5 +128,7 @@ for i in range(24):
 print(input)
 ```
 Nó in ra `youĠknowĠhowĠtoĠrevĠnowġ`, sau nhiều lần nhập vào nhưng bất thành thì mình có hỏi btc, anh bảo cái đó là lỗi ký tự nên hãy thay nó bằng dấu cách. Vậy là mình đã có được 1/3 flag cuối. 
-![image](/images/post/2026/12/hihihaha-1797133874662-i4uhg.png)
+
+<img width="676" height="258" alt="image" src="https://github.com/user-attachments/assets/2ae5c302-3c9c-4af6-bd04-4644a1f36c06" />
+
 flag: `W1{hihi_haha_you_solved_it_do_you_find_reverse_funny??}`
