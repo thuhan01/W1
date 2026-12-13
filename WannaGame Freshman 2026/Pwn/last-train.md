@@ -2,6 +2,7 @@
 
 ## Challenge description
 > The station is closing. Leave one final note before the last train departs.
+
 **Author:** Zac
 ## Solution
 ```C++
