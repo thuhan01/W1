@@ -45,9 +45,9 @@ int __cdecl main(int argc, const char **argv, const char **envp)
 Chương trình chia flag ra làm 3 phần.
 
 **Phần 1:**
-![image](/images/post/2026/12/hihihaha-1797132412469-06b6y.png)
+<img width="908" height="383" alt="image" src="https://github.com/user-attachments/assets/73d47190-d10d-4491-b7df-734f6493851f" />
 Nó check xem chuỗi mình nhập vào có phải `Hello WanaW1n` không, nếu đúng thì nó sẽ in ra 1/3 flag đầu.
-![image](/images/post/2026/12/hihihaha-1797132524622-er01u.png)
+<img width="642" height="260" alt="image" src="https://github.com/user-attachments/assets/c9fe3efd-4076-43b2-8940-755b772c5e00" />
 **Phần 2:**
 ```C++
 int numberGroup()
@@ -91,9 +91,9 @@ int numberGroup()
 }
 ```
 Chương trình bảo mình nhập vào 6 số, cách nhau bởi dấu cách.
-![image](/images/post/2026/12/hihihaha-1797132755829-hw0xt.png)
+<img width="1025" height="65" alt="image" src="https://github.com/user-attachments/assets/c06eaf65-7488-4e11-a588-254bc7caeea3" />
 Dòng này yêu cầu mình nhập vào  `v6[0] = 7`, `v6[1] = 3*7+4 = 25`. Vậy là mình đã có được 2 số ròi.
-![image](/images/post/2026/12/hihihaha-1797132864031-ef69z.png)
+<img width="733" height="407" alt="image" src="https://github.com/user-attachments/assets/12abe280-7f44-4fe5-8254-f36763a9017f" />
 Đoạn code này lặp từ thứ tự 2 đến 5, nếu i không chia hết cho 2 thì thực hiện điều 
 kiện trên, chia hết cho 2 thì thực hiện điều kiện dưới.
 
@@ -104,10 +104,10 @@ Mình tính từng số nhé:
 - `v6[4]` v1 = 186, v2 = 2*39 => `v6[4] = 264`
 - `v6[5]` v2 = 186^264 = 434, v1 = 868 => `v6[5] = 1302`
 
-![image](/images/post/2026/12/hihihaha-1797133445241-u8z3j.png)
+<img width="643" height="252" alt="image" src="https://github.com/user-attachments/assets/7a8aca9c-bafa-4337-90b2-e44888c7bb9e" />
 **Phần 3:**
-![image](/images/post/2026/12/hihihaha-1797133499523-iw7hx.png)
-![image](/images/post/2026/12/hihihaha-1797133925897-qnu6r.png)
+<img width="823" height="392" alt="image" src="https://github.com/user-attachments/assets/9d682f5d-8dd3-4941-b274-918a2b6d82ba" />
+<img width="1353" height="107" alt="image" src="https://github.com/user-attachments/assets/946b1ff4-0e42-4404-bbaf-7206b96b327b" />
 Chương trình check `arr[i] = (input[i]^0x2f) - 17` => `input[i] = (arr[i] + 17) ^ 0x2f`
 ```python
 arr = b"\x45\x2f\x49\xfe\x33\x30\x2f\x47\xfe\x36\x2f\x47\xfe\x4a\x2f\xfe\x4c\x39\x48\xfe\x30\x2f\x47\xfd"
