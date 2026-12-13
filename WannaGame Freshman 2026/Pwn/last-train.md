@@ -132,5 +132,7 @@ p.send(payload)
 p.interactive()
  ```
  Sau khi có được shell thì mình dò từng thư mục để tìm flag.
-![image](/images/post/2026/12/last-train-1797159545825-4i7nb.png)
+ 
+<img width="492" height="760" alt="image" src="https://github.com/user-attachments/assets/8d46aa02-ee90-462b-b838-a7bb25629fee" />
+
 flag: `W1{l4st_tr41n_hhn_wr4par0und}`
