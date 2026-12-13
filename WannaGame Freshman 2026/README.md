@@ -4,6 +4,8 @@
 Very_easy_bit_logic
 
 hihihaha
+
+gdb is free bro !!
 ## Pwn
 Last_train
 
