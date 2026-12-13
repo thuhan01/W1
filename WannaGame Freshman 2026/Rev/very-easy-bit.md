@@ -1,19 +1,3 @@
----
-title: Very easy bit
-description: ''
-date: '2026-12-13T07:53:19.881Z'
-categories:
-  - Writeup
-writeup_group: CTF
-writeup_subgroup: WANNAGAME FRESHMAN 2026
-tags:
-  - Rev
-  - Easy
-cover: 'https://i.pinimg.com/736x/79/f8/12/79f81294cd18d71066a7132da0f7eece.jpg'
-math: false
-draft: false
-author: Hân
----
 # Very easy bit
 
 ## Challenge description
