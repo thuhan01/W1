@@ -1,19 +1,3 @@
----
-title: ' WannaPay'
-description: ''
-date: '2026-12-13T14:12:43.584Z'
-categories:
-  - Writeup
-writeup_group: CTF
-writeup_subgroup: WANNAGAME FRESHMAN 2026
-tags:
-  - Pwn
-  - Easy
-cover: 'https://i.pinimg.com/736x/79/f8/12/79f81294cd18d71066a7132da0f7eece.jpg'
-math: false
-draft: false
-author: Hân
----
 #  WannaPay
 
 ## Challenge description
@@ -131,5 +115,6 @@ time.sleep(0.1)
 p.sendline(b"2")
 p.interactive()
 ```
-![image](/images/post/2026/12/wannapay-1797172374033-5r2zg.png)
+<img width="672" height="260" alt="image" src="https://github.com/user-attachments/assets/9fd9ea01-515d-4c8f-97e9-244afb65bf07" />
+
 flag: `W1{un10n_sl0t_c0nfus10n_pwn3d_th3_w4ll3t}`
