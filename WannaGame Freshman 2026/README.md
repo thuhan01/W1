@@ -2,7 +2,9 @@
 Đây là giải đầu tiên mình tham gia offline cùng với team UIT-AncungbaTuyet, trong giải mình làm được có 2 bài thôi 😭. Về nhà mình có làm thêm vài bài nữa sau khi xin hint từ mấy anh, mọi người cùng xem nhé.
 ## Rev
 Very_easy_bit_logic
+
 hihihaha
 ## Pwn
 Last_train
+
 WannaPay
