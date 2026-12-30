@@ -9,7 +9,8 @@ title: ' Audio Workstation'
 
 **Author:** Zac
 ## Solution
-![image](https://hackmd.io/_uploads/BkyltqAeXx.png)
+<img width="817" height="230" alt="image" src="https://github.com/user-attachments/assets/3d58f86c-86b8-42ad-a32e-b9377abe1337" />
+
 Ta thấy chương trình bật full chế độ bảo vệ, điều này sẽ gây khó khăn rất lớn cho chúng ta.
 ```C++
 int __fastcall main(int argc, const char **argv, const char **envp)
@@ -119,7 +120,8 @@ unsigned __int64 patch_signal_path()
 }
 ```
 Ta thấy họ bảo nhập `output_bus (1-5)` nhưng lại so sánh `<= 5`, vậy ta có thể nhập `0` vào đó. Đây là lỗi `out of bound`.
-![image](https://hackmd.io/_uploads/rJGDP9AlXg.png)
+<img width="1442" height="451" alt="image" src="https://github.com/user-attachments/assets/172f4fec-4993-4c93-b603-94abbcb12eda" />
+
 Ta thấy với `qword_4088[-1]` là `engine`, đây cũng là một `function_pointer`.
 Vậy nếu ta cho `output_bus = 0` và `v2 = 1` thì có thể gán con trỏ `&dsp_modules` vào `engine` rồi.
 ```C++
@@ -153,7 +155,8 @@ unsigned __int64 inspect_signal_graph()
 ```
 Ta thấy hàm ở `option 2` này có thể leak được `%s` của `*engine` và `*(engine+0x28)`. Nếu `bus = 0` thì `engine` trỏ tới `&dsp_module`, cái này là ở `binary`. Nên tại `*(engine+0x28)` ta có thể leak được địa chỉ của `binary`, từ đó suy ra được `PIE base`. 
 Ta đặt `bus = 0` và `v2 = 1` và breakpoint tại hàm `option 2` để xem biến `*engine` có gì nào. Vì `engine` đã trỏ tới `dsp_modules` nên `*(engine + 0x28)` là `&dsp_modules + 0x28`
-![image](https://hackmd.io/_uploads/SJpac5AxQg.png)
+<img width="1328" height="282" alt="image" src="https://github.com/user-attachments/assets/b87830fa-5502-46bf-a307-dd7f61ca9f58" />
+
 Và nó trỏ tới một địa chỉ binary, vì vậy lệnh ==printf("Console imprint: %s\n", (const char *)(engine + 0x28));== có thể leak được binary.
 ```C++
 unsigned __int64 edit_console_imprint()
@@ -174,19 +177,22 @@ unsigned __int64 edit_console_imprint()
 }
 ```
 Ở `option 3`, ta có thể điều khiển `*(engine + 0x28)` theo ý muốn của mình. Tại `option 2` có chạy ==(*(void (**)(void))(output_bus + 0x28))();==. Trong assembly là:
-![image](https://hackmd.io/_uploads/HksBn5Rgml.png)
+<img width="1088" height="675" alt="image" src="https://github.com/user-attachments/assets/854d7c64-8a8f-4432-a86d-cb02a9deeb79" />
+
 Vậy nếu ban đầu (tại bus = 0), `engine` trỏ vào `&dsp_modules`, ta điều khiển `*(engine + 0x28)` cũng như diều khiển được `&dsp_modules + 0x28`. 
 
 Vì `option 2` có check `if (output_bus)` thì mới chạy hàm trỏ tới `*(_QWORD *)(output_bus + 0x28)`, nên ta phải cho `output_bus = 1`. 
 
 Ta đặt breakpoint ngay tại `call rax` thì thấy các thanh ghi như sau:
-![image](https://hackmd.io/_uploads/B1axgRClXe.png)
+<img width="1617" height="710" alt="image" src="https://github.com/user-attachments/assets/302270fd-31d1-45dc-a7a6-40c877e3f938" />
+
 Ta thấy tại thanh ghi `rdi` đang trỏ tới địa chỉ `libc`. Vậy thay vì `call` một địa chỉ `endbr4` như ảnh thì mình call `puts@plt`. Vậy là ta đã leak được địa chỉ `libc`.
 
 Vậy đầu tiên là ta gọi `option 1`, đặt `bus = 0`, sau đó gọi `option 3` để điều khiển địa chỉ `*(engine + 0x28)`, ở đây là `&dsp_modules + 0x28` thành `puts@plt`. Rồi ta gọi `option 1` để đặt `bus = 1`, sau đó gọi `option 2` để thực hiện `&dsp_modules + 0x28`, (ở đây là `puts@plt`), thế là leak được địa chỉ `libc`.
 
 Ta dùng `onne_gadget` để xem có thanh ghi nào thỏa không.
-![image](https://hackmd.io/_uploads/Sk-Vf0Aeml.png)
+<img width="865" height="191" alt="image" src="https://github.com/user-attachments/assets/9732dfed-4eba-46e8-848b-c3346fa24ae8" />
+
 Tại `call rax` thì ta thấy `r10` và `rdx` bằng `0` nên thỏa gadget này.
 Vậy ta cũng làm như trên nhưng thay vì `puts@plt` thì ta thay thế địa chỉ `gadget` này vào là lấy được shell.
 ```python!
@@ -246,6 +252,7 @@ p.sendlineafter(b"Choice: ", b"2")
 
 p.interactive()
 ```
-![image](https://hackmd.io/_uploads/HJTjECRxQx.png)
+<img width="330" height="663" alt="image" src="https://github.com/user-attachments/assets/9dd56fa8-d966-4dab-abb1-9e64863a1fa1" />
+
 flag: `W1{n1ghtw4v3_n3v3r_f4d3s}`
-Bài này khá hay và cho mình thêm nhiều kiến thức mới, mình cảm ơn author vì đã ra một cái đề hay như vậy.
+Bài này khá hay và cho mình thêm nhiều kiến thức mới, mình cảm ơn author và câu lạc bộ vì đã ra một cái đề hay như vậy.
