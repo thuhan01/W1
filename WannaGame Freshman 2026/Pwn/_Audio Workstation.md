@@ -157,7 +157,7 @@ Ta thấy hàm ở `option 2` này có thể leak được `%s` của `*engine` 
 Ta đặt `bus = 0` và `v2 = 1` và breakpoint tại hàm `option 2` để xem biến `*engine` có gì nào. Vì `engine` đã trỏ tới `dsp_modules` nên `*(engine + 0x28)` là `&dsp_modules + 0x28`
 <img width="1328" height="282" alt="image" src="https://github.com/user-attachments/assets/b87830fa-5502-46bf-a307-dd7f61ca9f58" />
 
-Và nó trỏ tới một địa chỉ binary, vì vậy lệnh ==printf("Console imprint: %s\n", (const char *)(engine + 0x28));== có thể leak được binary.
+Và nó trỏ tới một địa chỉ binary, vì vậy lệnh `printf("Console imprint: %s\n", (const char *)(engine + 0x28));` có thể leak được binary.
 ```C++
 unsigned __int64 edit_console_imprint()
 {
@@ -176,7 +176,7 @@ unsigned __int64 edit_console_imprint()
   return v2 - __readfsqword(0x28u);
 }
 ```
-Ở `option 3`, ta có thể điều khiển `*(engine + 0x28)` theo ý muốn của mình. Tại `option 2` có chạy ==(*(void (**)(void))(output_bus + 0x28))();==. Trong assembly là:
+Ở `option 3`, ta có thể điều khiển `*(engine + 0x28)` theo ý muốn của mình. Tại `option 2` có chạy `(*(void (**)(void))(output_bus + 0x28))();`. Trong assembly là:
 <img width="1088" height="675" alt="image" src="https://github.com/user-attachments/assets/854d7c64-8a8f-4432-a86d-cb02a9deeb79" />
 
 Vậy nếu ban đầu (tại bus = 0), `engine` trỏ vào `&dsp_modules`, ta điều khiển `*(engine + 0x28)` cũng như diều khiển được `&dsp_modules + 0x28`. 
